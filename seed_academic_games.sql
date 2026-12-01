@@ -1,7 +1,6 @@
 -- ============================================================
 --  Dev4Gaming — Juegos reales de Sayola (proyectos académicos)
---  Estado: NO aplicada. Revisa los TODO y ejecútala en
---  Supabase > SQL Editor (o pídele a Claude que la aplique).
+--  Estado: APLICADA el 2026-12-01 (sin dueño: visibles en el catálogo).
 --  Se agregan JUNTO a los juegos de ejemplo (no los toca).
 --  Idempotente: no duplica si ya existe un juego con el mismo título.
 --
@@ -16,16 +15,15 @@
 --  de terceros y permiso de tus compañeros.
 -- ============================================================
 
--- owner_id: correo con el que te registraste en Dev4Gaming (verificado como
--- dev) para poder subir builds desde /dev/dashboard. Si lo dejas con TODO,
--- el juego entra sin dueño y visible; asígnalo después (ver CLAUDE.md §4).
--- Ojo: con dueño, el trigger games_before_insert lo crea OCULTO hasta que
--- tenga al menos un build publicado.
+-- owner_id: se insertan SIN dueño para que salgan ya en el catálogo.
+-- Para subir builds desde /dev/dashboard, asigna el dueño después con el
+-- UPDATE de CLAUDE.md §4 (con dueño ya existente el juego sigue visible;
+-- el trigger que oculta solo actúa en el INSERT).
 
 INSERT INTO public.games
   (title, description, genre, developer_name, status, cover_url, platform, version, is_academic, credits, owner_id)
 SELECT v.title, v.description, v.genre, v.developer_name, 'beta', v.cover_url, v.platform, v.version, true, v.credits,
-       (SELECT id FROM auth.users WHERE email = 'TODO-tu-correo@ejemplo.com')
+       NULL::uuid
 FROM (VALUES
   ('Server Flow 2D',
    'Simulador tycoon 2D educativo: eres el SysAdmin de una startup y mantienes sus servidores en pie mientras crece de garage a data center. Cada oleada termina con un post-mortem que explica el cuello de botella (CPU, RAM, red, base de datos, DDoS).',
@@ -36,21 +34,21 @@ FROM (VALUES
    'v1.0.0',
    'Jesús Cervantes López, Lucio Adrián Martínez Pérez, Said Eduardo Sarmiento Santillanes, Carlos David Ponce Gamboa — NEXUS CODE, UAdeO'),
   ('BlackPoint',
-   'TODO revisar: acción 2D en catacumbas. Elige arquero, mago o guerrero cuerpo a cuerpo y abre paso entre bombarderos, arqueros y enemigos melee hasta el punto final.',
+   'Acción 2D en catacumbas. Elige arquero, mago o guerrero cuerpo a cuerpo y abre paso entre bombarderos, arqueros y enemigos melee hasta el punto final.',
    'Acción',
-   'TODO nombre del equipo',
+   'NEXUS CODE',
    '/covers/blackpoint.svg',
    'Windows',
-   'TODO versión',
-   'TODO créditos: Said Eduardo Sarmiento Santillanes (@SaidSar), @Divinepath6 — TODO materia, UAdeO'),
+   'v0.7',
+   'Said Eduardo Sarmiento Santillanes (@SaidSar), @Divinepath6 — NEXUS CODE, materia Videojuegos, UAdeO'),
   ('Schizophrenia',
-   'TODO revisar: terror en primera persona dentro de una escuela. Busca llaves, abre puertas y evita a una criatura que patrulla, te busca y te persigue.',
+   'Terror en primera persona dentro de una escuela. Busca llaves, abre puertas y evita a una criatura que patrulla, te busca y te persigue.',
    'Terror',
-   'TODO nombre del equipo',
+   'NEXUS CODE',
    '/covers/schizophrenia.svg',
    'Android',
-   'TODO versión',
-   'TODO créditos: Said Eduardo Sarmiento Santillanes (@SaidSar), @Divinepath6 — TODO materia, UAdeO')
+   'v0.8.6',
+   'Said Eduardo Sarmiento Santillanes (@SaidSar), @Divinepath6 — NEXUS CODE, materia Videojuegos, UAdeO')
 ) AS v(title, description, genre, developer_name, cover_url, platform, version, credits)
 WHERE NOT EXISTS (SELECT 1 FROM public.games g WHERE g.title = v.title);
 
