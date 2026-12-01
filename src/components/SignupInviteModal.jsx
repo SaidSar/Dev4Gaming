@@ -12,9 +12,18 @@ const BENEFITS = [
   'Sin costo y sin tarjeta, ni ahora ni después',
 ]
 
+// Variante de temporada: el cupón es el gancho; el resto de beneficios se mantiene
+function couponBenefits(coupon) {
+  return [
+    `Cupón de ${coupon.percent}% en ${coupon.platforms}`,
+    'Acceso anticipado a todos los juegos en beta',
+    'Sin costo y sin tarjeta, ni ahora ni después',
+  ]
+}
+
 const FOCUSABLE = 'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])'
 
-function SignupInviteModal({ open, registerHref, loginHref, onDismiss, onCta }) {
+function SignupInviteModal({ open, coupon = null, registerHref, loginHref, onDismiss, onCta }) {
   const dialogRef = useRef(null)
   const ctaRef = useRef(null)
   // Mantiene el callback actual sin re-ejecutar el efecto de apertura
@@ -75,6 +84,8 @@ function SignupInviteModal({ open, registerHref, loginHref, onDismiss, onCta }) 
 
   if (!open) return null
 
+  const benefits = coupon ? couponBenefits(coupon) : BENEFITS
+
   return createPortal(
     <div
       className="signup-invite"
@@ -82,7 +93,7 @@ function SignupInviteModal({ open, registerHref, loginHref, onDismiss, onCta }) 
     >
       <div
         ref={dialogRef}
-        className="signup-invite__dialog"
+        className={`signup-invite__dialog${coupon ? ' signup-invite__dialog--season' : ''}`}
         role="dialog"
         aria-modal="true"
         aria-labelledby="signup-invite-title"
@@ -105,16 +116,39 @@ function SignupInviteModal({ open, registerHref, loginHref, onDismiss, onCta }) 
         </p>
 
         <div className="signup-invite__text">
-          <h2 id="signup-invite-title" className="signup-invite__title">
-            Prueba juegos indie <span className="signup-invite__title-accent">totalmente gratis</span>
-          </h2>
-          <p id="signup-invite-desc" className="signup-invite__desc">
-            Crea tu cuenta de jugador en menos de un minuto y juega antes de que salgan.
-          </p>
+          {coupon ? (
+            <>
+              <h2 id="signup-invite-title" className="signup-invite__title">
+                Tu regalo de Navidad: <span className="signup-invite__title-accent--season">{coupon.percent}% de descuento</span>
+              </h2>
+              <p id="signup-invite-desc" className="signup-invite__desc">
+                Regístrate gratis y obtén tu cupón de {coupon.percent}% de descuento en {coupon.platforms}.
+              </p>
+            </>
+          ) : (
+            <>
+              <h2 id="signup-invite-title" className="signup-invite__title">
+                Prueba juegos indie <span className="signup-invite__title-accent">totalmente gratis</span>
+              </h2>
+              <p id="signup-invite-desc" className="signup-invite__desc">
+                Crea tu cuenta de jugador en menos de un minuto y juega antes de que salgan.
+              </p>
+            </>
+          )}
         </div>
 
+        {coupon && (
+          <div className="signup-invite__coupon" aria-label={`Cupón de ${coupon.percent}% de descuento`}>
+            <span className="signup-invite__coupon-pct">-{coupon.percent}%</span>
+            <span className="signup-invite__coupon-info">
+              <span className="signup-invite__coupon-label">Cupón navideño</span>
+              <span className="signup-invite__coupon-hint">El código aparece en tu perfil al registrarte</span>
+            </span>
+          </div>
+        )}
+
         <ul className="signup-invite__benefits">
-          {BENEFITS.map((benefit) => (
+          {benefits.map((benefit) => (
             <li key={benefit} className="signup-invite__benefit">
               <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
@@ -131,7 +165,7 @@ function SignupInviteModal({ open, registerHref, loginHref, onDismiss, onCta }) 
             className="signup-invite__cta"
             onClick={() => onCta('registro')}
           >
-            Crear cuenta gratis
+            {coupon ? 'Registrarme y obtener mi cupón' : 'Crear cuenta gratis'}
           </Link>
           <p className="signup-invite__login">
             ¿Ya tienes cuenta?{' '}
@@ -146,6 +180,10 @@ function SignupInviteModal({ open, registerHref, loginHref, onDismiss, onCta }) 
         >
           Seguir explorando sin cuenta
         </button>
+
+        {coupon && (
+          <p className="signup-invite__terms">{coupon.terms} Vigencia: {coupon.validUntil}. {coupon.disclaimer}</p>
+        )}
       </div>
     </div>,
     document.body,

@@ -39,10 +39,11 @@ function PageViewTracker() {
 
 // Invitación a registrarse; el hook decide ruta, sesión y momento
 function SignupInvite() {
-  const { open, registerHref, loginHref, dismiss, handleCta } = useSignupInvite()
+  const { open, coupon, registerHref, loginHref, dismiss, handleCta } = useSignupInvite()
   return (
     <SignupInviteModal
       open={open}
+      coupon={coupon}
       registerHref={registerHref}
       loginHref={loginHref}
       onDismiss={dismiss}

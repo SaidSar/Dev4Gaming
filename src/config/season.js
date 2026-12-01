@@ -20,6 +20,17 @@ export const SEASONS = {
     newYear:    new Date(2027, 0, 1, 0, 0, 0),
     name:       'Temporada Indie Navideña',
     heroBadge:  'Navidad indie · betas gratis',
+    // Cupón de bienvenida (popup de registro + Perfil). Propuesta de campaña
+    // del proyecto académico: NO existe convenio con estas tiendas, por eso
+    // `disclaimer` se muestra siempre junto a la oferta. Sin logos de marcas.
+    coupon: {
+      code:       'NAVIDAD15',
+      percent:    15,
+      platforms:  'Steam, Microsoft Store y más',
+      validUntil: '31 de marzo de 2027',
+      terms:      'Un uso por cuenta.',
+      disclaimer: 'Promoción de demostración del proyecto académico Dev4Gaming; sin convenio con Valve ni Microsoft.',
+    },
   },
 }
 

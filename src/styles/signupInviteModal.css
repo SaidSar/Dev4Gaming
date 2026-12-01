@@ -207,3 +207,60 @@
     animation: none;
   }
 }
+
+/* ── Variante de temporada con cupón (config/season.js) ── */
+.signup-invite__dialog--season {
+  border-top: 3px solid var(--season-red);
+}
+
+.signup-invite__title-accent--season { color: var(--season-gold); }
+
+.signup-invite__coupon {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 16px;
+  border: 2px dashed rgba(245, 196, 81, 0.7);
+  border-radius: 12px;
+  background:
+    radial-gradient(circle at 0 50%, var(--hero-surface) 9px, transparent 10px),
+    radial-gradient(circle at 100% 50%, var(--hero-surface) 9px, transparent 10px),
+    rgba(245, 196, 81, 0.08);
+}
+
+.signup-invite__coupon-pct {
+  flex-shrink: 0;
+  font-family: var(--font-hero-display);
+  font-weight: 700;
+  font-size: 2rem;
+  line-height: 1;
+  color: var(--season-gold);
+}
+
+.signup-invite__coupon-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.signup-invite__coupon-label {
+  font-family: var(--font-hero-display);
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  font-size: 0.85rem;
+  color: var(--hero-text);
+}
+
+.signup-invite__coupon-hint {
+  font-size: 0.82rem;
+  color: var(--hero-text-soft);
+}
+
+.signup-invite__terms {
+  max-width: none;
+  font-size: 0.72rem;
+  line-height: 1.4;
+  color: var(--hero-text-soft);
+  text-align: center;
+}
