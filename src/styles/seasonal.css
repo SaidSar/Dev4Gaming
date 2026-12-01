@@ -51,7 +51,17 @@
 }
 
 .season-banner__text strong { font-weight: 600; }
-.season-banner__flake { color: var(--season-snow); }
+.season-banner__flake {
+  display: inline-block;
+  color: var(--season-snow);
+  animation: season-spin 6s linear infinite;
+}
+
+@keyframes season-spin { to { transform: rotate(360deg); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .season-banner__flake { animation: none; }
+}
 .season-banner__countdown { color: var(--text-secondary); }
 
 .season-banner__link {
@@ -93,23 +103,52 @@
 
 .season-snow__flake {
   position: absolute;
-  top: -16px;
+  top: -20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(255, 255, 255, 0.9) 0%, rgba(200, 225, 255, 0.35) 60%, transparent 70%);
-  opacity: 0.45;
-  animation-name: season-fall;
-  animation-timing-function: linear;
-  animation-iteration-count: infinite;
+  animation-name: season-fall, season-sway;
+  animation-timing-function: linear, ease-in-out;
+  animation-iteration-count: infinite, infinite;
+  animation-direction: normal, alternate;
+}
+
+.season-snow__flake--far {
+  background: rgba(220, 235, 255, 0.55);
+  opacity: 0.5;
+  filter: blur(0.5px);
+}
+
+.season-snow__flake--mid {
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.95) 0%, rgba(200, 225, 255, 0.4) 60%, transparent 72%);
+  opacity: 0.65;
+}
+
+.season-snow__flake--near {
+  background: none;
+  color: var(--season-snow);
+  opacity: 0.55;
+  text-shadow: 0 0 6px rgba(200, 225, 255, 0.6);
 }
 
 @keyframes season-fall {
-  0%   { transform: translate3d(0, -16px, 0); }
-  50%  { transform: translate3d(18px, 50vh, 0); }
-  100% { transform: translate3d(-8px, 102vh, 0); opacity: 0; }
+  0%   { top: -20px; }
+  100% { top: 100%; }
+}
+
+@keyframes season-sway {
+  0%   { transform: translateX(-14px) rotate(0deg); }
+  100% { transform: translateX(14px) rotate(180deg); }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .season-snow { display: none; }
+  .season-countdown__value { animation: none; }
+  .season-promos .season-card,
+  .season-promos.is-visible .season-card { opacity: 1; transform: none; transition: none; }
+  .season-card__bow { transition: none; }
 }
 
 /* ── Sección de promociones ── */
@@ -152,11 +191,64 @@
   font-size: 0.98rem;
 }
 
-.season-promos__countdown {
+.season-countdown {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+  margin-top: 0.4rem;
+}
+
+.season-countdown__label {
+  max-width: none;
   font-family: var(--font-hero-display);
   font-weight: 700;
-  font-size: 1rem;
+  font-size: 0.85rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
   color: var(--season-green);
+}
+
+.season-countdown__units {
+  display: flex;
+  gap: 0.75rem;
+}
+
+.season-countdown__unit {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 76px;
+  padding: 0.6rem 0.5rem 0.5rem;
+  background: linear-gradient(180deg, var(--bg-elevated) 0 50%, var(--bg-surface) 50% 100%);
+  border: 1px solid var(--border-accent);
+  border-radius: var(--radius-md);
+  box-shadow: inset 0 -2px 0 rgba(0, 0, 0, 0.35), 0 0 18px rgba(0, 191, 255, 0.08);
+  perspective: 300px;
+}
+
+.season-countdown__value {
+  display: block;
+  font-family: var(--font-hero-display);
+  font-weight: 700;
+  font-size: 2rem;
+  line-height: 1.1;
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+  animation: season-flip 0.6s ease-out;
+  transform-origin: 50% 60%;
+}
+
+.season-countdown__name {
+  font-size: 0.7rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+@keyframes season-flip {
+  0%   { transform: rotateX(-90deg); opacity: 0; }
+  100% { transform: rotateX(0); opacity: 1; }
 }
 
 .season-promos__grid {
@@ -166,10 +258,12 @@
 }
 
 .season-card {
+  --ribbon: var(--season-red);
+  position: relative;
   display: flex;
   flex-direction: column;
   gap: 0.65rem;
-  padding: 1.5rem 1.35rem;
+  padding: 1.75rem 1.35rem 1.5rem;
   background-color: var(--bg-surface);
   border: 1px solid var(--border);
   border-top: 3px solid var(--season-red);
@@ -177,9 +271,74 @@
   transition: border-color 0.25s, transform 0.25s, box-shadow 0.25s;
 }
 
-.season-card:nth-child(2) { border-top-color: var(--season-gold); }
-.season-card:nth-child(3) { border-top-color: var(--purple-glow); }
-.season-card:nth-child(4) { border-top-color: var(--season-green); }
+.season-card:nth-child(2) { border-top-color: var(--season-gold);  --ribbon: var(--season-gold); }
+.season-card:nth-child(3) { border-top-color: var(--purple-glow);  --ribbon: var(--purple-glow); }
+.season-card:nth-child(4) { border-top-color: var(--season-green); --ribbon: var(--season-green); }
+
+/* Moño de regalo con dos puntas de listón colgando */
+.season-card::before,
+.season-card::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  width: 5px;
+  height: 22px;
+  background: var(--ribbon);
+  opacity: 0.55;
+  border-radius: 0 0 2px 2px;
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 80%, 0 100%);
+}
+
+.season-card::before { right: 30px; transform: rotate(10deg);  transform-origin: top; }
+.season-card::after  { right: 22px; transform: rotate(-10deg); transform-origin: top; }
+
+.season-card__bow {
+  position: absolute;
+  top: -15px;
+  right: 15px;
+  width: 32px;
+  height: 18px;
+  background: no-repeat center / contain;
+  transform-origin: 50% 100%;
+  transition: transform 0.35s cubic-bezier(.34, 1.56, .64, 1);
+}
+
+.season-card__bow::before,
+.season-card__bow::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  width: 14px;
+  height: 12px;
+  border: 3px solid var(--ribbon);
+  border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+}
+
+.season-card__bow::before { left: 0;  transform: rotate(-18deg); }
+.season-card__bow::after  { right: 0; transform: rotate(18deg); }
+
+.season-card:hover .season-card__bow { transform: translateY(-4px) rotate(-6deg) scale(1.1); }
+
+/* Entrada escalonada (SeasonalPromos añade .is-visible con IntersectionObserver) */
+.season-promos .season-card {
+  opacity: 0;
+  transform: translateY(24px);
+}
+
+.season-promos.is-visible .season-card {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 0.6s ease, transform 0.6s cubic-bezier(.2, .8, .2, 1), border-color 0.25s, box-shadow 0.25s;
+}
+
+.season-promos.is-visible .season-card:nth-child(2) { transition-delay: 0.1s; }
+.season-promos.is-visible .season-card:nth-child(3) { transition-delay: 0.2s; }
+.season-promos.is-visible .season-card:nth-child(4) { transition-delay: 0.3s; }
+
+.season-promos.is-visible .season-card:hover {
+  transform: translateY(-4px);
+  transition-delay: 0s;
+}
 
 .season-card:hover {
   transform: translateY(-4px);

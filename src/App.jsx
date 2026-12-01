@@ -13,6 +13,7 @@ import { getActiveSeason } from './config/season'
 import { trackPageView } from './utils/track'
 import { useSignupInvite } from './hooks/useSignupInvite'
 import './styles/global.css'
+import './styles/seasonTheme.css'
 
 // Carga diferida por ruta: el bundle inicial solo lleva la landing.
 // El panel del dev además es el único que trae tus-js-client.
