@@ -1,0 +1,217 @@
+/* ══════════════════════════════════════════════
+   TEMA NAVIDEÑO GLOBAL — solo con html[data-season="navidad"] (App.jsx)
+   Regla de identidad: el azul (#00BFFF / #2E6BF0) y el morado siguen siendo
+   los colores de acción; rojo, verde y dorado solo decoran (luces, moños,
+   brillos). Todo lo animado se apaga con prefers-reduced-motion.
+══════════════════════════════════════════════ */
+
+/* ── Luces bajo el navbar ── */
+.season-lights {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 100%;
+  height: 14px;
+  pointer-events: none;
+  color: rgba(174, 183, 210, 0.45); /* cable */
+}
+
+.season-lights__wire {
+  position: absolute;
+  inset: -6px 0 auto 0;
+  width: 100%;
+  height: 14px;
+}
+
+.season-lights__bulb {
+  position: absolute;
+  top: 1px;
+  width: 6px;
+  height: 9px;
+  margin-left: -3.5px;
+  border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
+  background: var(--bulb);
+  box-shadow: 0 0 6px 1px var(--bulb), 0 0 14px 2px var(--bulb-glow);
+  animation: season-twinkle 2.4s ease-in-out infinite;
+}
+
+.season-lights__bulb::before {
+  /* casquillo */
+  content: '';
+  position: absolute;
+  left: 1.5px;
+  top: -3px;
+  width: 4px;
+  height: 3px;
+  border-radius: 1px;
+  background: #5b6280;
+}
+
+.season-lights__bulb:nth-child(even) { top: 5px; }
+
+.season-lights__bulb--red    { --bulb: var(--season-red);   --bulb-glow: rgba(255, 77, 109, 0.45); }
+.season-lights__bulb--gold   { --bulb: var(--season-gold);  --bulb-glow: rgba(245, 196, 81, 0.45); }
+.season-lights__bulb--green  { --bulb: var(--season-green); --bulb-glow: rgba(43, 217, 160, 0.45); }
+.season-lights__bulb--blue   { --bulb: var(--blue);         --bulb-glow: rgba(0, 191, 255, 0.45); }
+.season-lights__bulb--purple { --bulb: var(--purple-glow);  --bulb-glow: rgba(155, 62, 222, 0.5); }
+
+/* Bajo el navbar está la franja de temporada: deja aire para las luces */
+.season-banner { padding-top: 10px; }
+
+@media (max-width: 640px) {
+  .season-lights__bulb:nth-of-type(odd) { display: none; }
+}
+
+@keyframes season-twinkle {
+  0%, 100% { opacity: 1; filter: brightness(1.15); }
+  50%      { opacity: 0.35; filter: brightness(0.7); }
+}
+
+/* ── Gorro navideño sobre el logo ── */
+html[data-season="navidad"] .navbar__logo {
+  position: relative;
+}
+
+html[data-season="navidad"] .navbar__logo::before {
+  content: '';
+  position: absolute;
+  left: -9px;
+  top: -10px;
+  width: 22px;
+  height: 18px;
+  transform: rotate(-22deg);
+  transform-origin: bottom right;
+  background: no-repeat center / contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 36'%3E%3Cpath d='M6 28 C10 12 20 3 34 5 C30 10 29 18 30 26 Z' fill='%23FF4D6D'/%3E%3Crect x='2' y='25' width='32' height='9' rx='4.5' fill='%23F0F0FF'/%3E%3Ccircle cx='37' cy='6' r='5' fill='%23F0F0FF'/%3E%3C/svg%3E");
+  animation: season-hat 4s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes season-hat {
+  0%, 100% { transform: rotate(-22deg); }
+  50%      { transform: rotate(-14deg); }
+}
+
+/* ── Hero: aurora de fondo y marco del video con luces ── */
+html[data-season="navidad"] .hero-inf {
+  position: relative;
+  isolation: isolate;
+}
+
+html[data-season="navidad"] .hero-inf::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(40% 50% at 18% 30%, rgba(255, 77, 109, 0.16), transparent 70%),
+    radial-gradient(35% 45% at 82% 70%, rgba(43, 217, 160, 0.12), transparent 70%),
+    radial-gradient(30% 40% at 60% 15%, rgba(139, 92, 246, 0.14), transparent 70%);
+  animation: season-aurora 14s ease-in-out infinite alternate;
+}
+
+@keyframes season-aurora {
+  0%   { transform: translate3d(0, 0, 0) scale(1); opacity: 0.85; }
+  50%  { transform: translate3d(2%, -2%, 0) scale(1.05); opacity: 1; }
+  100% { transform: translate3d(-2%, 1%, 0) scale(1); opacity: 0.8; }
+}
+
+html[data-season="navidad"] .hero-inf__frame {
+  animation: season-frame-glow 6s ease-in-out infinite;
+}
+
+@keyframes season-frame-glow {
+  0%, 100% { box-shadow: 0 0 0 1px rgba(255, 77, 109, 0.45), 0 0 28px rgba(255, 77, 109, 0.22); }
+  33%      { box-shadow: 0 0 0 1px rgba(245, 196, 81, 0.45), 0 0 28px rgba(245, 196, 81, 0.20); }
+  66%      { box-shadow: 0 0 0 1px rgba(43, 217, 160, 0.45), 0 0 28px rgba(43, 217, 160, 0.20); }
+}
+
+/* Badge del hero con destello dorado */
+html[data-season="navidad"] .hero-inf__badge {
+  position: relative;
+  overflow: hidden;
+  color: var(--season-gold);
+  border-color: rgba(245, 196, 81, 0.6);
+  background: rgba(245, 196, 81, 0.10);
+}
+
+/* ── Destello en los botones de acción (siguen siendo azules) ── */
+html[data-season="navidad"] .btn-primary,
+html[data-season="navidad"] .hero-inf__cta--primary,
+html[data-season="navidad"] .signup-invite__cta {
+  position: relative;
+  overflow: hidden;
+}
+
+html[data-season="navidad"] .hero-inf__badge::after,
+html[data-season="navidad"] .btn-primary::after,
+html[data-season="navidad"] .hero-inf__cta--primary::after,
+html[data-season="navidad"] .signup-invite__cta::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -60%;
+  width: 40%;
+  transform: skewX(-20deg);
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+  animation: season-shine 4.5s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes season-shine {
+  0%, 60% { left: -60%; }
+  100%    { left: 130%; }
+}
+
+/* ── Catálogo: tarjetas con escarcha al pasar el cursor y badge bastón de caramelo ── */
+html[data-season="navidad"] .game-card:hover {
+  box-shadow:
+    0 0 0 1px rgba(220, 235, 255, 0.25),
+    0 0 24px rgba(0, 191, 255, 0.25),
+    0 0 40px rgba(255, 77, 109, 0.12);
+}
+
+html[data-season="navidad"] .game-card__badge--demo {
+  background: repeating-linear-gradient(-45deg, var(--blue) 0 6px, #e8f7ff 6px 9px);
+  color: #06060f;
+  text-shadow: 0 0 2px #e8f7ff;
+}
+
+/* ── Footer con pinos ── */
+.footer--season {
+  position: relative;
+  padding-top: 3.5rem;
+}
+
+/* Bosque de pinos pixelados (SVG en línea repetido en X) */
+.footer--season::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 40px;
+  background: repeat-x left bottom / 160px 40px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 40' shape-rendering='crispEdges'%3E%3Cg fill='%232BD9A0' fill-opacity='.22'%3E%3Cpath d='M22 6h4v4h4v4h-2v2h6v4h-2v2h8v4h-4v2h8v4H14v-4h8v-2h-4v-4h8v-2h-2v-4h6v-2h-2v-4h4z' transform='translate(-2 2)'/%3E%3Cpath d='M98 14h4v4h4v4h4v4h4v4h4v4H82v-4h4v-4h4v-4h4v-4h4z'/%3E%3C/g%3E%3Cg fill='%237B2FBE' fill-opacity='.5'%3E%3Crect x='22' y='36' width='4' height='4'/%3E%3Crect x='98' y='34' width='4' height='6'/%3E%3C/g%3E%3Cg fill='%23F5C451'%3E%3Crect x='22' y='4' width='4' height='4'/%3E%3Crect x='98' y='10' width='4' height='4'/%3E%3C/g%3E%3C/svg%3E");
+  pointer-events: none;
+}
+
+.footer__season {
+  max-width: none;
+  font-family: var(--font-hero-display);
+  font-size: 0.85rem;
+  color: var(--season-gold);
+}
+
+/* ── Movimiento reducido: todo quieto ── */
+@media (prefers-reduced-motion: reduce) {
+  .season-lights__bulb,
+  html[data-season="navidad"] .navbar__logo::before,
+  html[data-season="navidad"] .hero-inf::before,
+  html[data-season="navidad"] .hero-inf__frame { animation: none; }
+
+  html[data-season="navidad"] .hero-inf__badge::after,
+  html[data-season="navidad"] .btn-primary::after,
+  html[data-season="navidad"] .hero-inf__cta--primary::after,
+  html[data-season="navidad"] .signup-invite__cta::after { display: none; }
+}

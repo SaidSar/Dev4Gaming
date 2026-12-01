@@ -61,6 +61,16 @@ export function getActiveSeason(now = new Date()) {
 
 const DAY_MS = 24 * 60 * 60 * 1000
 
+/**
+ * Próximo hito de la temporada para la cuenta regresiva animada.
+ * @returns {{ target: Date, label: string }}
+ */
+export function getSeasonTarget(season, now = new Date()) {
+  if (now < season.christmas) return { target: season.christmas, label: 'Nochebuena en' }
+  if (now < season.newYear)   return { target: season.newYear,   label: 'Año Nuevo en' }
+  return { target: season.end, label: 'La temporada termina en' }
+}
+
 function daysUntil(target, now) {
   return Math.max(0, Math.ceil((target - now) / DAY_MS))
 }

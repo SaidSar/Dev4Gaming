@@ -3,6 +3,8 @@ import { useState } from 'react'
 import { Link, NavLink } from 'react-router-dom'
 import { useAuth } from '../context/useAuth'
 import { isVerifiedDev } from '../utils/roles'
+import { getActiveSeason } from '../config/season'
+import SeasonLights from './SeasonLights'
 import '../styles/navbar.css'
 
 function Navbar() {
@@ -10,6 +12,7 @@ function Navbar() {
   const { user, displayName, loading, profile, verification } = useAuth()
   const verifiedDev = isVerifiedDev(profile, verification)
 
+  const [season] = useState(() => getActiveSeason())
   const closeMenu = () => setMenuOpen(false)
 
   return (
@@ -67,6 +70,7 @@ function Navbar() {
         </ul>
 
       </div>
+      {season && <SeasonLights />}
     </nav>
   )
 }
