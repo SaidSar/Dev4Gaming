@@ -76,7 +76,7 @@ src/
 │   ├── DevDashboard.jsx     # /dev/dashboard: Mis juegos (sin params) · Crear juego (?nuevo=1) · detalle (?juego=<id>) con nueva versión y versiones/métricas
 ├── styles/                  # global.css + 1 CSS por página/componente
 └── assets/                  # hero.png (sin usar), vite.svg
-public/covers/*.svg          # portadas originales 1600x1000 (void-runner, shadow-forge, pixel-siege, frostbound, neon-drift, echo-hollow)
+public/covers/*.svg          # portadas originales 1600x1000 (void-runner, shadow-forge, pixel-siege, frostbound, neon-drift, echo-hollow, server-flow-2d, blackpoint, schizophrenia)
 public/media/                # Reel del hero 720x1280: dev4gaming-promo.webm (VP9) + .mp4 (H.264, faststart) + -poster.jpg; config en HERO_CAMPAIGN de Landing.jsx (original 1080x1920 fuera del repo)
 supabase_setup.sql           # ⚠ desactualizado: solo games/reviews (ver §4)
 supabase_funnel.sql          # migración del embudo (aplicada 2026-10-12)
@@ -87,7 +87,7 @@ supabase_dev_metrics.sql     # RPC get_build_metrics (aplicada 2026-10-18)
 supabase/migrations/20261021000000_conversion_events_hero.sql  # CHECK de conversion_events + hero_video_play|hero_cta_click (aplicada 2026-10-21)
 supabase_dev_games.sql       # games.is_listed + triggers, INSERT de juegos por devs, bucket público game-covers (aplicada 2026-10-18)
 seed_more_sample_games.sql   # 3 juegos de ejemplo más: Frostbound, Neon Drift, Echo Hollow (aplicada 2026-12-01; portadas en public/covers)
-seed_academic_games.sql      # PLANTILLA con TODO (no aplicada): 1–3 juegos académicos
+seed_academic_games.sql      # juegos reales de Sayola: Server Flow 2D, BlackPoint, Schizophrenia (NEXUS CODE, materia Videojuegos; aplicada 2026-12-01, sin dueño)
 ```
 Hooks custom: `context/useAuth.js` y `hooks/useSignupInvite.js`.
 
