@@ -1,0 +1,238 @@
+/* ══════════════════════════════════════════════
+   TEMPORADA NAVIDEÑA (src/config/season.js)
+   Rojo, verde y dorado como acentos sobre la paleta oscura azul/morado:
+   la marca sigue siendo azul/morado; lo navideño son detalles.
+══════════════════════════════════════════════ */
+
+/* ── Franja global ── */
+.season-banner {
+  position: relative;
+  background:
+    linear-gradient(90deg,
+      rgba(255, 77, 109, 0.22) 0%,
+      rgba(123, 47, 190, 0.22) 50%,
+      rgba(43, 217, 160, 0.18) 100%);
+  border-bottom: 1px solid var(--border-accent);
+}
+
+.season-banner::after {
+  /* Guirnalda: línea de puntos de colores */
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  background: repeating-linear-gradient(90deg,
+    var(--season-red) 0 10px, transparent 10px 18px,
+    var(--season-gold) 18px 28px, transparent 28px 36px,
+    var(--season-green) 36px 46px, transparent 46px 54px);
+  opacity: 0.8;
+}
+
+.season-banner__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 44px;
+  padding-top: 0.45rem;
+  padding-bottom: 0.45rem;
+}
+
+.season-banner__text {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.5rem;
+  max-width: none;
+  font-size: 0.88rem;
+  color: var(--text-primary);
+}
+
+.season-banner__text strong { font-weight: 600; }
+.season-banner__flake { color: var(--season-snow); }
+.season-banner__countdown { color: var(--text-secondary); }
+
+.season-banner__link {
+  font-weight: 600;
+  color: var(--season-gold);
+  white-space: nowrap;
+}
+
+.season-banner__link:hover { color: #ffe08a; }
+
+.season-banner__close {
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  font-size: 1.35rem;
+  line-height: 1;
+  color: var(--text-secondary);
+  transition: color 0.2s, background-color 0.2s;
+}
+
+.season-banner__close:hover,
+.season-banner__close:focus-visible {
+  color: var(--text-primary);
+  background-color: rgba(240, 240, 255, 0.08);
+}
+
+/* ── Nieve (Landing) ── */
+.landing--season { position: relative; }
+
+.season-snow {
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 100vh;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 5; /* encima del hero (fondo opaco); sin eventos, no bloquea clics */
+}
+
+.season-snow__flake {
+  position: absolute;
+  top: -16px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.9) 0%, rgba(200, 225, 255, 0.35) 60%, transparent 70%);
+  opacity: 0.45;
+  animation-name: season-fall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+@keyframes season-fall {
+  0%   { transform: translate3d(0, -16px, 0); }
+  50%  { transform: translate3d(18px, 50vh, 0); }
+  100% { transform: translate3d(-8px, 102vh, 0); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .season-snow { display: none; }
+}
+
+/* ── Sección de promociones ── */
+.season-promos {
+  padding: 4.5rem 0;
+  border-top: 1px solid var(--border);
+  background:
+    radial-gradient(ellipse at 15% 0%, rgba(255, 77, 109, 0.10), transparent 55%),
+    radial-gradient(ellipse at 85% 100%, rgba(43, 217, 160, 0.08), transparent 55%);
+}
+
+.season-promos__header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.85rem;
+  margin-bottom: 2.5rem;
+  text-align: center;
+}
+
+.season-promos__eyebrow {
+  font-family: var(--font-hero-display);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--season-gold);
+  padding: 5px 12px;
+  border: 1px solid rgba(245, 196, 81, 0.5);
+  border-radius: 999px;
+  background: rgba(245, 196, 81, 0.08);
+}
+
+.season-promos__title { font-size: clamp(1.4rem, 3.4vw, 2.2rem); }
+.season-promos__accent { color: var(--season-red); }
+
+.season-promos__lead {
+  max-width: 60ch;
+  color: var(--text-secondary);
+  font-size: 0.98rem;
+}
+
+.season-promos__countdown {
+  font-family: var(--font-hero-display);
+  font-weight: 700;
+  font-size: 1rem;
+  color: var(--season-green);
+}
+
+.season-promos__grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.25rem;
+}
+
+.season-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  padding: 1.5rem 1.35rem;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--season-red);
+  border-radius: var(--radius-md);
+  transition: border-color 0.25s, transform 0.25s, box-shadow 0.25s;
+}
+
+.season-card:nth-child(2) { border-top-color: var(--season-gold); }
+.season-card:nth-child(3) { border-top-color: var(--purple-glow); }
+.season-card:nth-child(4) { border-top-color: var(--season-green); }
+
+.season-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--glow-dual);
+}
+
+.season-card__tag {
+  align-self: flex-start;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+.season-card__title { font-size: 1.05rem; }
+
+.season-card__text {
+  flex: 1;
+  max-width: none;
+  font-size: 0.9rem;
+  line-height: 1.7;
+  color: var(--text-secondary);
+}
+
+.season-card__cta {
+  align-self: flex-start;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--blue);
+}
+
+.season-card__cta--button { padding: 0; font-size: 0.92rem; }
+.season-card__cta--button:hover { color: var(--blue-glow); }
+
+.season-card__status {
+  min-height: 1.2em;
+  max-width: none;
+  font-size: 0.8rem;
+  color: var(--season-green);
+}
+
+@media (max-width: 1024px) {
+  .season-promos__grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 640px) {
+  .season-promos { padding: 3.5rem 0; }
+  .season-promos__grid { grid-template-columns: 1fr; gap: 1rem; }
+  .season-banner__text { font-size: 0.8rem; }
+  .season-banner__countdown { display: none; }
+}

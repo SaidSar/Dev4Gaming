@@ -114,6 +114,14 @@
   font-size: clamp(1.5rem, 4vw, 2.5rem);
 }
 
+/* Variante de temporada (Landing con season activa) */
+.cta-final__accent--season {
+  background: linear-gradient(90deg, var(--season-red), var(--season-gold) 55%, var(--season-green));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
 /* ── Responsive ── */
 @media (max-width: 768px) {
   .features__grid {

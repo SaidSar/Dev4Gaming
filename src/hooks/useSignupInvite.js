@@ -5,6 +5,7 @@ import { useEffect, useState } from 'react'
 import { useLocation } from 'react-router-dom'
 import { useAuth } from '../context/useAuth'
 import { trackEvent } from '../utils/track'
+import { getActiveSeason } from '../config/season'
 
 const STORAGE_KEY = 'd4g_signup_invite'
 const DELAY_MS = 3000
@@ -12,7 +13,9 @@ const DELAY_MS = 3000
 // Marca que llevan los elementos que no deben interrumpirse (p. ej. ReviewForm)
 const BUSY_SELECTOR = '[data-no-signup-invite]'
 
-function pageFor(pathname) {
+// En temporada con cupón también se ofrece en la portada
+function pageFor(pathname, withCoupon) {
+  if (withCoupon && pathname === '/') return 'inicio'
   if (pathname === '/games') return 'catalogo'
   if (/^\/juego\/[^/]+\/?$/.test(pathname)) return 'juego'
   return null
@@ -47,7 +50,10 @@ export function useSignupInvite() {
   // Si se navegó con la ventana abierta, se da por cerrada (ya quedó en storage)
   if (openedAt && openedAt !== key) setOpenedAt(null)
 
-  const page = pageFor(pathname)
+  const [season] = useState(() => getActiveSeason())
+  const coupon = season?.coupon ?? null
+  const variant = coupon ? season.campaign : 'default'
+  const page = pageFor(pathname, Boolean(coupon))
   const open = openedAt === key && !user
 
   useEffect(() => {
@@ -62,28 +68,29 @@ export function useSignupInvite() {
       }
       markSeen('shown')
       setOpenedAt(key)
-      trackEvent('signup_modal_view', { page })
+      trackEvent('signup_modal_view', { page, variant })
     }
     timer = setTimeout(tryOpen, DELAY_MS)
     return () => clearTimeout(timer)
-  }, [loading, user, page, key, openedAt])
+  }, [loading, user, page, key, openedAt, variant])
 
   const redirect = encodeURIComponent(pathname + search)
 
   function dismiss(method) {
     markSeen('dismissed')
     setOpenedAt(null)
-    trackEvent('signup_modal_dismiss', { method, page })
+    trackEvent('signup_modal_dismiss', { method, page, variant })
   }
 
   function handleCta(action) {
     markSeen(action)
     setOpenedAt(null)
-    trackEvent('signup_modal_cta', { action, page })
+    trackEvent('signup_modal_cta', { action, page, variant })
   }
 
   return {
     open,
+    coupon,
     registerHref: `/login?mode=register&redirect=${redirect}`,
     loginHref: `/login?redirect=${redirect}`,
     dismiss,

@@ -29,6 +29,7 @@ function HeroInfluencer({
   developerHref = '/login?role=developer',
   stats = null,          // { betaGames, reviews } o null si no hay datos
   statsLoading = false,
+  badge = 'Juegos indie en beta', // la temporada lo cambia (config/season.js)
 }) {
   const videoRef = useRef(null)
   const completedRef = useRef(false)
@@ -90,7 +91,7 @@ function HeroInfluencer({
 
         {/* ── Texto ── */}
         <div className="hero-inf__intro">
-          <span className="hero-inf__badge">Juegos indie en beta</span>
+          <span className="hero-inf__badge">{badge}</span>
           <h1 id="hero-inf-title" className="hero-inf__title">
             Juega antes que nadie.<br />
             <span className="hero-inf__title-accent">Opina y cambia el juego.</span>

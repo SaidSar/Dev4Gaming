@@ -5,6 +5,10 @@ import { getHomeStats } from '../services/supabase'
 import { devEntryPath } from '../utils/roles'
 import Icon from '../components/Icon'
 import HeroInfluencer from '../components/HeroInfluencer'
+import SeasonalPromos from '../components/SeasonalPromos'
+import SeasonalSnow from '../components/SeasonalSnow'
+import { getActiveSeason } from '../config/season'
+import { trackEvent } from '../utils/track'
 import '../styles/landing.css'
 
 // Campaña del hero: Reel promocional 9:16 (24 s, subtítulos incrustados).
@@ -52,6 +56,7 @@ function Landing() {
   const { user, profile, verification } = useAuth()
   const devPath = devEntryPath(user, profile, verification)
 
+  const [season] = useState(() => getActiveSeason())
   const [stats, setStats] = useState(null)
   const [statsLoading, setStatsLoading] = useState(true)
 
@@ -65,13 +70,15 @@ function Landing() {
   }, [])
 
   return (
-    <main className="landing">
+    <main className={`landing${season ? ' landing--season' : ''}`}>
+      {season && <SeasonalSnow />}
 
       <HeroInfluencer
         {...HERO_CAMPAIGN}
         developerHref={devPath}
         stats={stats}
         statsLoading={statsLoading}
+        {...(season && { badge: season.heroBadge })}
       />
 
       {/* ══ FRANJA DEVS (secundaria: no compite con el CTA de jugador) ══ */}
@@ -85,6 +92,9 @@ function Landing() {
           </Link>
         </div>
       </aside>
+
+      {/* ══ TEMPORADA (solo en fechas de campaña) ════ */}
+      <SeasonalPromos season={season} />
 
       {/* ══ FEATURES ══════════════════════════════════ */}
       <section className="features">
@@ -107,11 +117,22 @@ function Landing() {
       {/* ══ CTA FINAL ═════════════════════════════════ */}
       <section className="cta-final">
         <div className="container cta-final__inner">
-          <h2 className="cta-final__title">
-            ¿Listo para probar<br />
-            <span className="text-blue">el próximo gran indie?</span>
-          </h2>
-          <Link to="/games" className="btn btn-primary">
+          {season ? (
+            <h2 className="cta-final__title">
+              Estas vacaciones,<br />
+              <span className="cta-final__accent--season">estrena un indie antes que nadie.</span>
+            </h2>
+          ) : (
+            <h2 className="cta-final__title">
+              ¿Listo para probar<br />
+              <span className="text-blue">el próximo gran indie?</span>
+            </h2>
+          )}
+          <Link
+            to="/games"
+            className="btn btn-primary"
+            onClick={() => season && trackEvent('season_cta_click', { season: season.campaign, cta: 'catalogo', placement: 'cta_final' })}
+          >
             Ver catálogo
           </Link>
         </div>

@@ -3,11 +3,13 @@ import { BrowserRouter, Routes, Route, Navigate, useLocation, useParams } from '
 import { AuthProvider } from './context/AuthContext'
 import Navbar from './components/Navbar'
 import CampaignBanner from './components/CampaignBanner'
+import SeasonalBanner from './components/SeasonalBanner'
 import Footer from './components/Footer'
 import ProtectedRoute from './components/ProtectedRoute'
 import SignupInviteModal from './components/SignupInviteModal'
 import Landing from './pages/Landing'
-import { captureUtm } from './utils/utm'
+import { captureUtm, CAMPAIGN_SOURCE_LABELS } from './utils/utm'
+import { getActiveSeason } from './config/season'
 import { trackPageView } from './utils/track'
 import { useSignupInvite } from './hooks/useSignupInvite'
 import './styles/global.css'
@@ -37,10 +39,11 @@ function PageViewTracker() {
 
 // Invitación a registrarse; el hook decide ruta, sesión y momento
 function SignupInvite() {
-  const { open, registerHref, loginHref, dismiss, handleCta } = useSignupInvite()
+  const { open, coupon, registerHref, loginHref, dismiss, handleCta } = useSignupInvite()
   return (
     <SignupInviteModal
       open={open}
+      coupon={coupon}
       registerHref={registerHref}
       loginHref={loginHref}
       onDismiss={dismiss}
@@ -52,13 +55,23 @@ function SignupInvite() {
 function App() {
   // Inicializador perezoso: captura los UTM una sola vez al montar la app
   const [utm] = useState(captureUtm)
+  const [season] = useState(() => getActiveSeason())
+  const fromCampaign = Boolean(CAMPAIGN_SOURCE_LABELS[utm.utm_source])
+
+  // Marca la temporada en <html> para estilos globales opcionales
+  useEffect(() => {
+    const root = document.documentElement
+    if (season) root.dataset.season = season.id
+    else delete root.dataset.season
+  }, [season])
 
   return (
     <BrowserRouter>
       <PageViewTracker />
       <AuthProvider>
         <Navbar />
-        <CampaignBanner source={utm.utm_source} />
+        <CampaignBanner source={utm.utm_source} season={season} />
+        {!fromCampaign && <SeasonalBanner season={season} />}
         <Suspense fallback={<div className="container auth-loading">Cargando...</div>}>
         <Routes>
           <Route path="/" element={<Landing />} />

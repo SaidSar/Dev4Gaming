@@ -2,6 +2,8 @@ import { Link, useNavigate } from 'react-router-dom'
 import { useAuth } from '../context/useAuth'
 import { isVerifiedDev } from '../utils/roles'
 import { signOut } from '../services/supabase'
+import { getActiveSeason } from '../config/season'
+import SeasonCoupon from '../components/SeasonCoupon'
 import '../styles/auth.css'
 
 const STATUS_LABEL = { pending: 'EN REVISIÓN', approved: 'VERIFICADO', rejected: 'RECHAZADO' }
@@ -46,6 +48,8 @@ function Profile() {
             </>
           )}
         </div>
+
+        <SeasonCoupon coupon={getActiveSeason()?.coupon} />
 
         <div className="auth__actions">
           {verifiedDev && (
