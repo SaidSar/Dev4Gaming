@@ -1,48 +1,72 @@
 -- ============================================================
---  Dev4Gaming — Juegos académicos (PLANTILLA, NO aplicada)
---  Completa cada TODO y ejecútalo en Supabase > SQL Editor.
---  Se agregan JUNTO a los 3 juegos de ejemplo (no los toca).
---  Requiere: supabase_builds.sql aplicado.
+--  Dev4Gaming — Juegos reales de Sayola (proyectos académicos)
+--  Estado: NO aplicada. Revisa los TODO y ejecútala en
+--  Supabase > SQL Editor (o pídele a Claude que la aplique).
+--  Se agregan JUNTO a los juegos de ejemplo (no los toca).
+--  Idempotente: no duplica si ya existe un juego con el mismo título.
 --
---  Antes de publicar: confirma los derechos del equipo, licencias de
---  assets de terceros y permiso por escrito de tus compañeros.
+--  Fuentes (repos de GitHub):
+--    Server Flow 2D  → github.com/SaidSar/server-flow-2d   (README y docs/CONTEXTO.md)
+--    BlackPoint      → github.com/SaidSar/BlackPointGame   (project.godot, escenas)
+--    Schizophrenia   → github.com/Divinepath6/Juego_terror (descripción del repo, escenas)
+--  Kitty Beach Volleyball NO se incluye: su GDD lo describe como proyecto
+--  personal de regalo y el repo es privado.
+--
+--  Antes de publicar: confirma derechos del equipo, licencias de assets
+--  de terceros y permiso de tus compañeros.
 -- ============================================================
 
--- ─── 1. Juegos ──────────────────────────────────────────────
--- Borra los bloques que no uses (puedes cargar de 1 a 3 juegos).
--- owner_id: el correo con el que te registraste en Dev4Gaming; ese
--- usuario debe estar verificado como dev para subir builds.
+-- owner_id: correo con el que te registraste en Dev4Gaming (verificado como
+-- dev) para poder subir builds desde /dev/dashboard. Si lo dejas con TODO,
+-- el juego entra sin dueño y visible; asígnalo después (ver CLAUDE.md §4).
+-- Ojo: con dueño, el trigger games_before_insert lo crea OCULTO hasta que
+-- tenga al menos un build publicado.
 
 INSERT INTO public.games
-  (title, description, genre, developer_name, status, cover_url, is_academic, credits, owner_id)
-VALUES
-  ('TODO título del juego 1',
-   'TODO descripción corta del juego 1',
-   'TODO género',
+  (title, description, genre, developer_name, status, cover_url, platform, version, is_academic, credits, owner_id)
+SELECT v.title, v.description, v.genre, v.developer_name, 'beta', v.cover_url, v.platform, v.version, true, v.credits,
+       (SELECT id FROM auth.users WHERE email = 'TODO-tu-correo@ejemplo.com')
+FROM (VALUES
+  ('Server Flow 2D',
+   'Simulador tycoon 2D educativo: eres el SysAdmin de una startup y mantienes sus servidores en pie mientras crece de garage a data center. Cada oleada termina con un post-mortem que explica el cuello de botella (CPU, RAM, red, base de datos, DDoS).',
+   'Simulación',
+   'NEXUS CODE',
+   '/covers/server-flow-2d.svg',
+   'Windows · Android',
+   'v1.0.0',
+   'Jesús Cervantes López, Lucio Adrián Martínez Pérez, Said Eduardo Sarmiento Santillanes, Carlos David Ponce Gamboa — NEXUS CODE, UAdeO'),
+  ('BlackPoint',
+   'TODO revisar: acción 2D en catacumbas. Elige arquero, mago o guerrero cuerpo a cuerpo y abre paso entre bombarderos, arqueros y enemigos melee hasta el punto final.',
+   'Acción',
    'TODO nombre del equipo',
-   'beta',
-   NULL,                                   -- TODO ruta en /public/covers o URL https (opcional)
-   true,
-   'TODO créditos: Nombre (rol), Nombre (rol) — Materia, UAdeO 2026',
-   (SELECT id FROM auth.users WHERE email = 'TODO-tu-correo@ejemplo.com'))
-  -- ,('TODO título del juego 2', 'TODO descripción', 'TODO género', 'TODO equipo', 'beta', NULL, true,
-  --   'TODO créditos', (SELECT id FROM auth.users WHERE email = 'TODO-tu-correo@ejemplo.com'))
-  -- ,('TODO título del juego 3', 'TODO descripción', 'TODO género', 'TODO equipo', 'beta', NULL, true,
-  --   'TODO créditos', (SELECT id FROM auth.users WHERE email = 'TODO-tu-correo@ejemplo.com'))
-;
+   '/covers/blackpoint.svg',
+   'Windows',
+   'TODO versión',
+   'TODO créditos: Said Eduardo Sarmiento Santillanes (@SaidSar), @Divinepath6 — TODO materia, UAdeO'),
+  ('Schizophrenia',
+   'TODO revisar: terror en primera persona dentro de una escuela. Busca llaves, abre puertas y evita a una criatura que patrulla, te busca y te persigue.',
+   'Terror',
+   'TODO nombre del equipo',
+   '/covers/schizophrenia.svg',
+   'Android',
+   'TODO versión',
+   'TODO créditos: Said Eduardo Sarmiento Santillanes (@SaidSar), @Divinepath6 — TODO materia, UAdeO')
+) AS v(title, description, genre, developer_name, cover_url, platform, version, credits)
+WHERE NOT EXISTS (SELECT 1 FROM public.games g WHERE g.title = v.title);
 
--- ─── 2. Builds (opcional) ───────────────────────────────────
--- Lo normal es subirlos desde /dev/dashboard (paso 5): calcula el
--- SHA-256 y sube el archivo al bucket. Para un build WEB (itch.io o
--- GitHub Pages) también puedes registrarlo aquí directamente:
+-- ─── Builds (opcional) ──────────────────────────────────────
+-- Lo normal es subirlos desde /dev/dashboard. El APK de Server Flow 2D
+-- pesa ~75 MB (más que el límite de 50 MB del plan Free), así que va como
+-- enlace externo: publica un Release en GitHub y registra su URL.
 --
 -- INSERT INTO public.builds (game_id, version, platform, storage_provider,
---                            web_entry_url, changelog, test_focus, status)
+--                            file_path, size_bytes, changelog, test_focus, status)
 -- VALUES (
---   (SELECT id FROM public.games WHERE title = 'TODO título del juego 1'),
---   '0.1.0-beta', 'web', 'external',
---   'https://TODO-usuario.itch.io/TODO-juego',        -- o https://TODO.github.io/TODO/
---   'TODO qué cambió en esta versión',
---   'TODO qué quieres que prueben los testers',
+--   (SELECT id FROM public.games WHERE title = 'Server Flow 2D'),
+--   '1.0.0', 'android', 'external',
+--   'https://github.com/SaidSar/server-flow-2d/releases/download/TODO-tag/ServerFlow2D.apk',
+--   75031503,
+--   'Versión 1.0.0: tres etapas (garage, oficina, data center) y tienda de decoración.',
+--   '¿Se entiende el post-mortem de cada oleada? ¿La etapa 1 se siente justa?',
 --   'published'
 -- );

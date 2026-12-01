@@ -86,7 +86,7 @@ supabase/functions/get-download-url/index.ts  # Edge Function (Deno) desplegada,
 supabase_dev_metrics.sql     # RPC get_build_metrics (aplicada 2026-10-18)
 supabase/migrations/20261021000000_conversion_events_hero.sql  # CHECK de conversion_events + hero_video_play|hero_cta_click (aplicada 2026-10-21)
 supabase_dev_games.sql       # games.is_listed + triggers, INSERT de juegos por devs, bucket público game-covers (aplicada 2026-10-18)
-seed_academic_games.sql      # PLANTILLA con TODO (no aplicada): 1–3 juegos académicos
+seed_academic_games.sql      # juegos reales de Sayola: Server Flow 2D, BlackPoint, Schizophrenia (TODO por confirmar; NO aplicada)
 ```
 Hooks custom: `context/useAuth.js` y `hooks/useSignupInvite.js`.
 
