@@ -5,6 +5,14 @@ const STORAGE_KEY = 'd4g_utm'
 const UTM_FIELDS  = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content']
 const MAX_LENGTH  = 100
 
+// Fuentes con mensaje de bienvenida propio (CampaignBanner)
+export const CAMPAIGN_SOURCE_LABELS = {
+  tiktok:    'TikTok',
+  instagram: 'Instagram',
+  discord:   'nuestro Discord',
+  email:     'tu correo',
+}
+
 // Respaldo en memoria por si sessionStorage está bloqueado (modo privado, etc.)
 let memoryUtm = null
 

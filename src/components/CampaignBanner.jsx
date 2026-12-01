@@ -1,14 +1,9 @@
 // Mensaje de bienvenida para visitantes que llegan desde una campaña
 import { useState } from 'react'
 import Icon from './Icon'
+import { CAMPAIGN_SOURCE_LABELS } from '../utils/utm'
 import '../styles/campaignBanner.css'
 
-const SOURCE_LABELS = {
-  tiktok:    'TikTok',
-  instagram: 'Instagram',
-  discord:   'nuestro Discord',
-  email:     'tu correo',
-}
 
 const CLOSED_KEY = 'd4g_banner_closed'
 
@@ -20,9 +15,9 @@ function wasClosed() {
   }
 }
 
-function CampaignBanner({ source }) {
+function CampaignBanner({ source, season = null }) {
   const [closed, setClosed] = useState(wasClosed)
-  const label = SOURCE_LABELS[source]
+  const label = CAMPAIGN_SOURCE_LABELS[source]
 
   if (!label || closed) return null
 
@@ -40,7 +35,9 @@ function CampaignBanner({ source }) {
       <div className="container campaign-banner__inner">
         <p className="campaign-banner__text">
           <Icon name="gamepad" size={18} className="campaign-banner__icon" />
-          ¡Bienvenido desde {label}! Prueba este juego indie gratis y deja tu reseña.
+          {season
+            ? `¡Bienvenido desde ${label}! Esta Navidad juega betas indie gratis y regala tu reseña a sus devs.`
+            : `¡Bienvenido desde ${label}! Prueba este juego indie gratis y deja tu reseña.`}
         </p>
         <button
           type="button"

@@ -57,6 +57,12 @@
   --hero-border-strong: #2E3A78;
   --font-hero-display: 'Chakra Petch', sans-serif;
   --font-hero-body:    'IBM Plex Sans', system-ui, sans-serif;
+
+  /* Temporada navideña (seasonal.css): acentos, nunca fondos completos */
+  --season-red:   #FF4D6D;
+  --season-green: #2BD9A0;
+  --season-gold:  #F5C451;
+  --season-snow:  #DCEBFF;
 }
 
 /* ══════════════════════════════════════════════
