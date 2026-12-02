@@ -20,6 +20,21 @@ export const SEASONS = {
     newYear:    new Date(2027, 0, 1, 0, 0, 0),
     name:       'Temporada Indie Navideña',
     heroBadge:  'Navidad indie · betas gratis',
+    // Reel del hero solo durante la temporada (se mezcla sobre HERO_CAMPAIGN
+    // de Landing.jsx). Video "posada gamer" generado con IA + edición; 720x1280.
+    heroCampaign: {
+      sources: [
+        { src: '/media/dev4gaming-navidad.webm', type: 'video/webm' },
+        { src: '/media/dev4gaming-navidad.mp4',  type: 'video/mp4' },
+      ],
+      posterSrc:  '/media/dev4gaming-navidad-poster.jpg',
+      videoLabel: 'Video navideño de Dev4Gaming: posada gamer probando betas indie',
+      gameId:     'c488836d-da2f-401c-9ba7-5d9531076764', // Neon Drift
+      gameTitle:  'Neon Drift',
+      caption:    'Posada gamer con Neon Drift',
+      duration:   '0:21',
+      reviewHref: '/juego/c488836d-da2f-401c-9ba7-5d9531076764',
+    },
     // Cupón de bienvenida (popup de registro + Perfil). Propuesta de campaña
     // del proyecto académico: NO existe convenio con estas tiendas, por eso
     // `disclaimer` se muestra siempre junto a la oferta. Sin logos de marcas.
