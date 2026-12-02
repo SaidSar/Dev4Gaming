@@ -57,6 +57,7 @@ function Landing() {
   const devPath = devEntryPath(user, profile, verification)
 
   const [season] = useState(() => getActiveSeason())
+  const heroCampaign = season?.heroCampaign ? { ...HERO_CAMPAIGN, ...season.heroCampaign } : HERO_CAMPAIGN
   const [stats, setStats] = useState(null)
   const [statsLoading, setStatsLoading] = useState(true)
 
@@ -74,7 +75,7 @@ function Landing() {
       {season && <SeasonalSnow />}
 
       <HeroInfluencer
-        {...HERO_CAMPAIGN}
+        {...heroCampaign}
         developerHref={devPath}
         stats={stats}
         statsLoading={statsLoading}

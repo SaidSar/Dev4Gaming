@@ -26,6 +26,7 @@ function HeroInfluencer({
   gameTitle,
   duration,
   reviewHref,
+  caption,               // texto bajo el video; por defecto "Gameplay real de…"
   developerHref = '/login?role=developer',
   stats = null,          // { betaGames, reviews } o null si no hay datos
   statsLoading = false,
@@ -209,7 +210,7 @@ function HeroInfluencer({
           </div>
 
           <figcaption className="hero-inf__figcaption">
-            <span>Gameplay real de {gameTitle} en beta · {duration}</span>
+            <span>{caption ?? `Gameplay real de ${gameTitle} en beta`} · {duration}</span>
             {reviewHref && (isExternalReview ? (
               <a href={reviewHref} target="_blank" rel="noopener noreferrer">Ver reseñas del juego</a>
             ) : (
